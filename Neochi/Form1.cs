@@ -16,28 +16,6 @@ namespace Neochi
             InitializeComponent();
             this.camera = camera;
 
-            // --- 【テストコード】 ---
-
-            // instance of the class that implements IFaceProcessor
-            IFaceProcessor processor = new EyeAnalysis();
-
-            // dummy data for testing (6 eye landmarks)
-            var openEye = new OpenCvSharp.Point[]
-            {
-                new (0, 10), new (5, 5), new (15, 5), new (20, 10), new (15, 15), new (5, 15)
-            };
-
-            // call the method to calculate EAR
-            double earValue = processor.CalcEyeAspectRatio(openEye);
-
-            System.Diagnostics.Debug.WriteLine("*********************************");
-            System.Diagnostics.Debug.WriteLine("INTERFACE TEST");
-            System.Diagnostics.Debug.WriteLine($"RESULT (EAR): {earValue}");
-            System.Diagnostics.Debug.WriteLine("*********************************");
-
-            // --- 【テストコードここまで】 ---
-
-
             // 画像を表示するためのコンポーネント
             this.pictureBox = new PictureBox();
             this.pictureBox.Dock = DockStyle.Fill;
