@@ -1,6 +1,6 @@
 ﻿namespace Neochi
 {
-    internal interface ISleepDetector
+    public interface ISleepDetector
     {
         bool Detect();
     }

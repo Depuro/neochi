@@ -2,7 +2,7 @@
 
 namespace Neochi
 {
-    internal interface ICameraProvider
+    public interface ICameraProvider
     {
         Mat ProvideCurrentFrame();
     }

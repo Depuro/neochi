@@ -1,3 +1,5 @@
+﻿using OpenCvSharp;
+
 namespace Neochi
 {
     internal static class Program
@@ -8,10 +10,12 @@ namespace Neochi
         [STAThread]
         static void Main()
         {
+            WebCamera camera = new WebCamera();
+            camera.Start();
             // To customize application configuration such as set high DPI settings or default font,
             // see https://aka.ms/applicationconfiguration.
             ApplicationConfiguration.Initialize();
-            Application.Run(new Form1());
+            Application.Run(new Form1(camera));
         }
     }
 }

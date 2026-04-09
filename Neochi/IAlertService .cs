@@ -1,6 +1,6 @@
 ﻿namespace Neochi
 {
-    internal interface IAlertService
+    public interface IAlertService
     {
         void Alert();
     }
