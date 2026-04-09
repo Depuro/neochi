@@ -34,5 +34,10 @@ namespace Neochi
                 }
             }
         }
+
+        private void alert_Click(object sender, EventArgs e)
+        {
+            Console.Beep(500, 1000);
+        }
     }
 }

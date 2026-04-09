@@ -28,12 +28,32 @@
         /// </summary>
         private void InitializeComponent()
         {
-            this.components = new System.ComponentModel.Container();
-            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(800, 450);
-            this.Text = "Form1";
+            alert = new Button();
+            SuspendLayout();
+            // 
+            // button2
+            // 
+            alert.Location = new Point(291, 268);
+            alert.Name = "alert";
+            alert.Size = new Size(221, 57);
+            alert.TabIndex = 1;
+            alert.Text = "alert";
+            alert.UseVisualStyleBackColor = true;
+            alert.Click += alert_Click;
+            // 
+            // Form1
+            // 
+            AutoScaleDimensions = new SizeF(10F, 25F);
+            AutoScaleMode = AutoScaleMode.Font;
+            ClientSize = new Size(800, 450);
+            Controls.Add(alert);
+            Name = "Form1";
+            Text = "Form1";
+            ResumeLayout(false);
         }
 
         #endregion
+
+        private Button alert;
     }
 }
