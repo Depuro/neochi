@@ -1,4 +1,4 @@
-using OpenCvSharp.Extensions;
+﻿using OpenCvSharp.Extensions;
 
 namespace Neochi
 {
@@ -12,10 +12,14 @@ namespace Neochi
             InitializeComponent();
             this.camera = camera;
 
+            // 画像を表示するためのコンポーネント
             this.pictureBox = new PictureBox();
             this.pictureBox.Dock = DockStyle.Fill;
             this.pictureBox.SizeMode = PictureBoxSizeMode.StretchImage;
             this.Controls.Add(pictureBox);
+
+            // テスト用にフォームのウィンドウサイズを変更
+            this.ClientSize = new Size(1280, 720);
         }
 
         protected override void OnKeyDown(KeyEventArgs e)
