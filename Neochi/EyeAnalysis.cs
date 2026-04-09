@@ -7,7 +7,6 @@ using OpenCvSharp;
 
 namespace Neochi
 {
-    // NOTE: implement this in IFaceProcessor later
     internal class EyeAnalysis : IFaceProcessor
     {
         public double CalcEyeAspectRatio(OpenCvSharp.Point[] eyePoints)
@@ -20,6 +19,7 @@ namespace Neochi
             double h = GetDistance(eyePoints[0], eyePoints[3]);
 
             // eye aspect ratio = (vertical1 + vertical2) / (2.0 * horizontal)
+            if (h == 0) return 0;
             return (v1 + v2) / (2.0 * h);
         }
         private double GetDistance(OpenCvSharp.Point p1, OpenCvSharp.Point p2)
