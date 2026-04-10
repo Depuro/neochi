@@ -28,18 +28,20 @@
         /// </summary>
         private void InitializeComponent()
         {
-            alert = new Button();
+            alert = new RadioButton();
             SuspendLayout();
             // 
-            // button2
+            // alert
             // 
-            alert.Location = new Point(291, 268);
+            alert.Location = new Point(235, 227);
             alert.Name = "alert";
             alert.Size = new Size(221, 57);
+            alert.BackColor = Color.Black;
             alert.TabIndex = 1;
             alert.Text = "alert";
+            alert.Checked = false;
             alert.UseVisualStyleBackColor = true;
-            alert.Click += alert_Click;
+            alert.Click += sound.Alert_Click;
             // 
             // Form1
             // 
@@ -54,6 +56,7 @@
 
         #endregion
 
-        private Button alert;
+        private RadioButton alert;
+        SoundPlayer sound = new SoundPlayer();
     }
 }
