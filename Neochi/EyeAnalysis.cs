@@ -9,6 +9,8 @@ namespace Neochi
 {
     internal class EyeAnalysis : IFaceProcessor
     {
+        // インターフェースを満たすために空実装
+        public void ProcessFace(Mat frame, OpenCvSharp.Rect faceRect){}
         public double CalcEyeAspectRatio(OpenCvSharp.Point[] eyePoints)
         {
             // 2 pairs of vertical eye landmarks (x, y) coordinates
