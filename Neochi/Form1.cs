@@ -1,4 +1,8 @@
-﻿using OpenCvSharp.Extensions;
+﻿using System;
+using System.Drawing;
+using System.Windows.Forms;
+using OpenCvSharp;
+using OpenCvSharp.Extensions;
 
 namespace Neochi
 {
@@ -19,7 +23,7 @@ namespace Neochi
             this.Controls.Add(pictureBox);
 
             // テスト用にフォームのウィンドウサイズを変更
-            this.ClientSize = new Size(1280, 720);
+            this.ClientSize = new System.Drawing.Size(1280, 720);
         }
 
         protected override void OnKeyDown(KeyEventArgs e)
