@@ -68,8 +68,8 @@ namespace Neochi
                             
                             string[] lines = {
                                 $"IsFaceDetected: {(result.IsFaceDetected ? "Yes" : "No")}",
-                                $"AverageEar: {result.AverageEar:F2}",
-                                $"RightEar: {result.RightEAR:F2}",
+                                $"AverageEAR: {result.AverageEAR:F2}",
+                                $"RightEAR: {result.RightEAR:F2}",
                                 $"LeftEAR: {result.LeftEAR:F2}"
                             };
 

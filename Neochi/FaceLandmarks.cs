@@ -58,7 +58,7 @@ namespace Neochi
             {
                 LeftEAR = lEar,
                 RightEAR = rEar,
-                AverageEar = avg,
+                AverageEAR = avg,
                 AllPoints = allPoints,
                 IsFaceDetected = true
             };
