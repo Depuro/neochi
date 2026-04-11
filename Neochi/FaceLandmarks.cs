@@ -1,4 +1,5 @@
 ﻿using System.Linq;
+using System.Drawing.Text;
 using OpenCvSharp;
 using DlibDotNet;
 
@@ -14,7 +15,7 @@ namespace Neochi
             _predictor = ShapePredictor.Deserialize(modelPath);
         }
 
-        public void ProcessFace(Mat frame, OpenCvSharp.Rect faceRect)
+        public AnalysisResult.FaceAnalysisResult ProcessFace(Mat frame, OpenCvSharp.Rect faceRect)
         {
             using var img = new Array2D<RgbPixel>(frame.Height, frame.Width);
 
@@ -38,18 +39,46 @@ namespace Neochi
             // predict 68 landmarks
             using var shape = _predictor.Detect(img, dlibRect);
 
-            // [[[描画ここから-->]]]
-            // map the shape points to OpenCvSharp.Point array
-            for (uint i = 0; i < shape.Parts; i++)
+            // capture all 68 points
+            var allPoints = new OpenCvSharp.Point[68];
+            for (uint i = 0; i < 68; i++)
             {
                 var p = shape.GetPart(i);
-                Cv2.Circle(frame, (int)p.X, (int)p.Y, 2, Scalar.Red, -1);
-                Cv2.PutText(frame, i.ToString(), new OpenCvSharp.Point(p.X, p.Y),
-                            HersheyFonts.HersheyComplexSmall, 0.5, Scalar.White);
+                allPoints[i] = new OpenCvSharp.Point((int)p.X, (int)p.Y);
             }
-            // [[[<--描画ここまで]]]
+
+            var leftEye = allPoints.Skip(36).Take(6).ToArray();
+            var rightEye = allPoints.Skip(42).Take(6).ToArray();
+
+            double lEar = CalcEyeAspectRatio(leftEye);
+            double rEar = CalcEyeAspectRatio(rightEye);
+            double avg = (lEar + rEar) / 2.0;
+
+            return new AnalysisResult.FaceAnalysisResult
+            {
+                LeftEAR = lEar,
+                RightEAR = rEar,
+                AverageEar = avg,
+                AllPoints = allPoints,
+                IsFaceDetected = true
+            };
         }
-        // インターフェースを満たすために空実装
-        public double CalcEyeAspectRatio(OpenCvSharp.Point[] eyePoints){return 0.0;}
+
+        private double GetDistance(OpenCvSharp.Point p1, OpenCvSharp.Point p2)
+        {
+            return Math.Sqrt(Math.Pow(p1.X - p2.X, 2) + Math.Pow(p1.Y - p2.Y, 2));
+        }
+
+        private double CalcEyeAspectRatio(OpenCvSharp.Point[] eyePoints)
+        {
+            // 2 pairs of vertical eye landmarks (x, y) coordinates
+            double v1 = GetDistance(eyePoints[1], eyePoints[5]);
+            double v2 = GetDistance(eyePoints[2], eyePoints[4]);
+            // horizontal eye landmark (x, y) coordinate
+            double h = GetDistance(eyePoints[0], eyePoints[3]);
+            // eye aspect ratio = (vertical1 + vertical2) / (2.0 * horizontal)
+            if (h == 0) return 0;
+            return (v1 + v2) / (2.0 * h);
+        }
     }
 }
