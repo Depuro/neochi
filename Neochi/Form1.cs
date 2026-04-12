@@ -11,15 +11,14 @@ namespace Neochi
         private readonly ICameraProvider camera;
         private readonly PictureBox pictureBox;
         private readonly IFacePipeline _pipeline;
+        private readonly IAlertService _alert;
 
-        public Form1(ICameraProvider camera, IFacePipeline pipeline)
+        public Form1(ICameraProvider camera, IFacePipeline pipeline, IAlertService alert)
         {
             InitializeComponent();
             this.camera = camera;
             this._pipeline = pipeline;
-
-            //アラームの初期化
-            this.alertService = new SoundManager("alarm.wav");
+            this._alert = alert;
 
             // 画像を表示するためのコンポーネント
             this.pictureBox = new PictureBox();
@@ -39,6 +38,9 @@ namespace Neochi
                 ShowProcessedFaceImage();
             };
             timer.Start();
+
+            button1.Click += AlertStartClick;
+            button2.Click += AlertStopClick;
         }
 
         private void ShowProcessedFaceImage()
@@ -64,11 +66,11 @@ namespace Neochi
         }
         private void AlertStartClick(object sender, EventArgs e)
         {
-            alertService.AlertStart();
+            _alert.AlertStart();
         }
         private void AlertStopClick(object sender, EventArgs e)
         {
-            alertService.AlertStop();
+            _alert.AlertStop();
         }
     }
 }
