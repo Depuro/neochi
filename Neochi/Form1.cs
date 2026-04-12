@@ -6,6 +6,7 @@ namespace Neochi
     {
         private readonly ICameraProvider camera;
         private readonly PictureBox pictureBox;
+        private readonly SoundManager player = new SoundManager();
 
         public Form1(ICameraProvider camera)
         {
@@ -20,6 +21,10 @@ namespace Neochi
 
             // テスト用にフォームのウィンドウサイズを変更
             this.ClientSize = new Size(1280, 720);
+
+            //ボタンにハンドラを追加
+            button1.Click += StartClick;
+            button2.Click += StopClick;
         }
 
         protected override void OnKeyDown(KeyEventArgs e)
@@ -33,6 +38,20 @@ namespace Neochi
                     this.pictureBox.Image = bitmap;
                 }
             }
+        }
+
+        private void StartClick(object sender, EventArgs e)
+        {
+            player.AlertStart();
+        }
+        private void StopClick(object sender, EventArgs e)
+        {
+            player.AlertStop();
+        }
+
+        private void button1_Click(object sender, EventArgs e)
+        {
+
         }
     }
 }

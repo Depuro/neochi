@@ -31,22 +31,21 @@
             button1 = new Button();
             button2 = new Button();
             SuspendLayout();
-            button1.Click += sound.Start_Click;
-            button2.Click += sound.Stop_Click;
             // 
             // button1
             // 
-            button1.Location = new Point(336, 206);
+            button1.Location = new Point(181, 206);
             button1.Name = "button1";
             button1.Size = new Size(221, 57);
             button1.TabIndex = 1;
             button1.Text = "start";
             button1.UseVisualStyleBackColor = true;
+            button1.Click += button1_Click;
             // 
             // button2
             // 
-            button2.Location = new Point(600, 206);
-            button2.Name = "button1";
+            button2.Location = new Point(517, 206);
+            button2.Name = "button2";
             button2.Size = new Size(221, 57);
             button2.TabIndex = 1;
             button2.Text = "stop";
@@ -68,6 +67,5 @@
 
         private Button button1;
         private Button button2;
-        SoundManager sound = new SoundManager();
     }
 }

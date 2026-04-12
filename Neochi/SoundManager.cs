@@ -17,7 +17,7 @@ namespace Neochi
         }
         public void Alert(){} //継承用
 
-        public void Alert_Start()
+        public void AlertStart()
         {
             try
             {
@@ -28,7 +28,7 @@ namespace Neochi
             }
         }
 
-        public void Alert_Stop()
+        public void AlertStop()
         {
             try
             {
@@ -38,14 +38,6 @@ namespace Neochi
             {
                 MessageBox.Show("サウンドファイルが見つかりません", "エラー", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
-        }
-        public void Start_Click(object sender, EventArgs e)
-        {
-            Alert_Start();
-        }
-        public void Stop_Click(object sender, EventArgs e)
-        {
-            Alert_Stop();
         }
     }
 }
