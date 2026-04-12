@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Drawing;
+using System.Diagnostics;
 using System.Windows.Forms;
 using OpenCvSharp;
 using OpenCvSharp.Extensions;
@@ -37,6 +38,8 @@ namespace Neochi
 
         private void ShowProcessedFaceImage()
         {
+            // ストップウォッチ開始
+            var sw = Stopwatch.StartNew();
             using (var image = camera.ProvideCurrentFrame())
             {
                 if (image == null || image.Empty()) return;
@@ -111,6 +114,10 @@ namespace Neochi
                 this.pictureBox.Image = bitmap;
                 oldImage?.Dispose();
             }
+
+            // ストップウォッチ終了
+            sw.Stop();
+            Debug.WriteLine($"image processing: {sw.ElapsedMilliseconds}ms");
         }
 
         protected override void OnKeyDown(KeyEventArgs e)
