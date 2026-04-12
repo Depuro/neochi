@@ -14,6 +14,7 @@ namespace Neochi
         private readonly IFaceProcessor faceProcessor;
         private readonly CascadeClassifier faceCascade;
 
+        private readonly IAlertService alertService;
 
         public Form1(ICameraProvider camera)
         {
@@ -25,6 +26,9 @@ namespace Neochi
             // init the Haar Cascade for face detection
             this.faceCascade = new CascadeClassifier("haarcascade_frontalface_default.xml");
 
+            //アラームの初期化
+            this.alertService = new SoundManager("alarm.wav");
+
             // 画像を表示するためのコンポーネント
             this.pictureBox = new PictureBox();
             this.pictureBox.Dock = DockStyle.Fill;
@@ -33,6 +37,10 @@ namespace Neochi
 
             // テスト用にフォームのウィンドウサイズを変更
             this.ClientSize = new System.Drawing.Size(1280, 720);
+
+            // ボタンにハンドラを追加
+            button1.Click += AlertStartClick;
+            button2.Click += AlertStopClick;
         }
 
         protected override void OnKeyDown(KeyEventArgs e)
@@ -65,7 +73,7 @@ namespace Neochi
                                 Cv2.Circle(image, result.AllPoints[i], 2, Scalar.Red, -1);
                                 Cv2.PutText(image, i.ToString(), result.AllPoints[i], HersheyFonts.HersheyComplexSmall, 0.5, Scalar.White);
                             }
-                            
+
                             string[] lines = {
                                 $"IsFaceDetected: {(result.IsFaceDetected ? "Yes" : "No")}",
                                 $"AverageEAR: {result.AverageEAR:F2}",
@@ -114,6 +122,14 @@ namespace Neochi
                     oldImage?.Dispose();
                 }
             }
+        }
+        private void AlertStartClick(object sender, EventArgs e)
+        {
+            alertService.AlertStart();
+        }
+        private void AlertStopClick(object sender, EventArgs e)
+        {
+            alertService.AlertStop();
         }
     }
 }
