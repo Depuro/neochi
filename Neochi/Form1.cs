@@ -129,14 +129,5 @@ namespace Neochi
             sw.Stop();
             Debug.WriteLine($"image processing: {sw.ElapsedMilliseconds}ms");
         }
-
-        protected override void OnKeyDown(KeyEventArgs e)
-        {
-            base.OnKeyDown(e);
-            if (e.KeyCode == Keys.F12) // EDIT: byあき -- F12キーで実行
-            {
-                ShowProcessedFaceImage();
-            }
-        }
     }
 }
