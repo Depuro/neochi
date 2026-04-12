@@ -108,6 +108,7 @@ namespace Neochi
                             // NOTE: 結果をISleepDetectorに渡す
                         }
                     }
+                    // 画像を表示
                     Bitmap bitmap = BitmapConverter.ToBitmap(image);
                     var oldImage = this.pictureBox.Image;
                     this.pictureBox.Image = bitmap;
