@@ -12,12 +12,13 @@ namespace Neochi
         {
             WebCamera camera = new WebCamera();
             camera.Start();
-            var processor = new FaceLandmarks("shape_predictor_68_face_landmarks.dat");
-            var renderer = new DrawLandmarks();
+            var processor = new FaceAnalyzeLandmarks("shape_predictor_68_face_landmarks.dat");
+            var renderer = new FaceDrawLandmarks();
+            var pipeline = new FacePipeline(processor, renderer);
             // To customize application configuration such as set high DPI settings or default font,
             // see https://aka.ms/applicationconfiguration.
             ApplicationConfiguration.Initialize();
-            Application.Run(new Form1(camera, processor, renderer));
+            Application.Run(new Form1(camera, pipeline));
 
         }
     }

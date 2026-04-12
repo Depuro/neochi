@@ -8,7 +8,7 @@ using static Neochi.AnalysisResult;
 
 namespace Neochi
 {
-    internal class DrawLandmarks : IFaceRenderer
+    internal class FaceDrawLandmarks : IFaceRenderer
     {
         public void DrawAnalysis(Mat image, FaceAnalysisResult result)
         {

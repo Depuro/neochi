@@ -5,11 +5,11 @@ using DlibDotNet;
 
 namespace Neochi
 {
-    public class FaceLandmarks : IFaceProcessor
+    public class FaceAnalyzeLandmarks : IFaceProcessor
     {
         private readonly ShapePredictor _predictor;
 
-        public FaceLandmarks(string modelPath)
+        public FaceAnalyzeLandmarks(string modelPath)
         {
             // load the shape predictor model
             _predictor = ShapePredictor.Deserialize(modelPath);
