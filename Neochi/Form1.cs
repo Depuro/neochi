@@ -34,6 +34,16 @@ namespace Neochi
 
             // テスト用にフォームのウィンドウサイズを変更
             this.ClientSize = new System.Drawing.Size(1280, 720);
+
+            // 定期的に実行するためのタイマーを作成
+            var timer = new System.Windows.Forms.Timer();
+
+            timer.Interval = 500; // ms
+            timer.Tick += (sender, e) =>
+            {
+                ShowProcessedFaceImage();
+            };
+            timer.Start();
         }
 
         private void ShowProcessedFaceImage()
