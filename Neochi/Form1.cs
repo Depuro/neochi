@@ -11,13 +11,15 @@ namespace Neochi
         private readonly ICameraProvider camera;
         private readonly PictureBox pictureBox;
         private readonly IFacePipeline _pipeline;
+        private readonly IAlertService _alert;// EDIT: by猫月 -- アラートをフィールドに追加
         private readonly System.Windows.Forms.Timer _timer;// EDIT: byあき -- タイマーをフィールドに追加
 
-        public Form1(ICameraProvider camera, IFacePipeline pipeline)
+        public Form1(ICameraProvider camera, IFacePipeline pipeline, IAlertService alert)
         {
             InitializeComponent();
             this.camera = camera;
             this._pipeline = pipeline;
+            this._alert = alert;
 
             // tableLayoutPanel settings: 1 column, 2 rows, 10% and 90% height
             var tableLayoutPanel = new TableLayoutPanel();
@@ -37,10 +39,12 @@ namespace Neochi
             var sample1Button = new Button();
             sample1Button.Text = "sample1";
             sample1Button.Size = new Size(120, 60);
+            sample1Button.Click += AlertStartClick;
 
             var sample2Button = new Button();
             sample2Button.Text = "sample2";
             sample2Button.Size = new Size(120, 60);
+            sample2Button.Click += AlertStopClick;
 
             flowLayoutPanel.Controls.Add(sample1Button);
             flowLayoutPanel.Controls.Add(sample2Button);
@@ -89,6 +93,14 @@ namespace Neochi
             // ストップウォッチ終了
             sw.Stop();
             Debug.WriteLine($"image processing: {sw.ElapsedMilliseconds}ms");
+        }
+        private void AlertStartClick(object sender, EventArgs e)
+        {
+            _alert.AlertStart();
+        }
+        private void AlertStopClick(object sender, EventArgs e)
+        {
+            _alert.AlertStop();
         }
     }
 }

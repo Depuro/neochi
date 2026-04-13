@@ -2,6 +2,7 @@
 {
     public interface IAlertService
     {
-        void Alert();
+        void AlertStart();
+        void AlertStop();
     }
 }

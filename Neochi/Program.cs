@@ -15,10 +15,11 @@ namespace Neochi
             var processor = new FaceAnalyzeLandmarks("shape_predictor_68_face_landmarks.dat");
             var renderer = new FaceDrawLandmarks();
             var pipeline = new FacePipeline(processor, renderer);
+            var alert = new SoundManager("alarm.wav");
             // To customize application configuration such as set high DPI settings or default font,
             // see https://aka.ms/applicationconfiguration.
             ApplicationConfiguration.Initialize();
-            Application.Run(new Form1(camera, pipeline));
+            Application.Run(new Form1(camera, pipeline,alert));
 
         }
     }
