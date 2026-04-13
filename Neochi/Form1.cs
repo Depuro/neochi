@@ -11,6 +11,7 @@ namespace Neochi
         private readonly ICameraProvider camera;
         private readonly PictureBox pictureBox;
         private readonly IFacePipeline _pipeline;
+        private readonly System.Windows.Forms.Timer _timer;// EDIT: byあき -- タイマーをフィールドに追加
 
         public Form1(ICameraProvider camera, IFacePipeline pipeline)
         {
@@ -18,24 +19,54 @@ namespace Neochi
             this.camera = camera;
             this._pipeline = pipeline;
 
+            // tableLayoutPanel settings: 1 column, 2 rows, 10% and 90% height
+            var tableLayoutPanel = new TableLayoutPanel();
+            tableLayoutPanel.Dock = DockStyle.Fill;
+            tableLayoutPanel.ColumnCount = 1;
+            tableLayoutPanel.RowCount = 2;
+            tableLayoutPanel.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
+            tableLayoutPanel.RowStyles.Add(new RowStyle(SizeType.Percent, 10F));
+            tableLayoutPanel.RowStyles.Add(new RowStyle(SizeType.Percent, 90F));
+
+            // flowLayoutPanel settings: horizontal flow, controls added from left to right
+            var flowLayoutPanel = new FlowLayoutPanel();
+            flowLayoutPanel.Dock = DockStyle.Fill;
+            flowLayoutPanel.BackColor = Color.LightGray;
+
+            // NOTE: サンプルとして2つのボタンを追加しています。実際に使うボタンで置換してください。
+            var sample1Button = new Button();
+            sample1Button.Text = "sample1";
+            sample1Button.Size = new Size(120, 60);
+
+            var sample2Button = new Button();
+            sample2Button.Text = "sample2";
+            sample2Button.Size = new Size(120, 60);
+
+            flowLayoutPanel.Controls.Add(sample1Button);
+            flowLayoutPanel.Controls.Add(sample2Button);
+
             // 画像を表示するためのコンポーネント
             this.pictureBox = new PictureBox();
             this.pictureBox.Dock = DockStyle.Fill;
             this.pictureBox.SizeMode = PictureBoxSizeMode.Zoom; // EDIT: byあき -- 画像の表示方法をZoomに変更
-            this.Controls.Add(pictureBox);
+
+            // display the components: flowLayoutPanel & pictureBox
+            tableLayoutPanel.Controls.Add(flowLayoutPanel, 0, 0);
+            tableLayoutPanel.Controls.Add(this.pictureBox, 0, 1);
+            this.Controls.Add(tableLayoutPanel);
 
             // テスト用にフォームのウィンドウサイズを変更
             this.ClientSize = new System.Drawing.Size(1280, 720);
 
             // 定期的に実行するためのタイマーを作成
-            var timer = new System.Windows.Forms.Timer();
+            this._timer = new System.Windows.Forms.Timer();
 
-            timer.Interval = 500; // ms
-            timer.Tick += (sender, e) =>
+            this._timer.Interval = 500;
+            this._timer.Tick += (sender, e) =>
             {
                 ShowProcessedFaceImage();
             };
-            timer.Start();
+            this._timer.Start();
         }
 
         private void ShowProcessedFaceImage()
