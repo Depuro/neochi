@@ -9,6 +9,7 @@ namespace Neochi
 {
     public interface IFacePipeline
     {
+        // Executes the face processing pipeline on the given image: detects faces, processes them, and renders the results.
         void Execute(Mat image);
     }
 }

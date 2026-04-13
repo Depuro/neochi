@@ -1,6 +1,4 @@
-﻿using System.Linq;
-using System.Drawing.Text;
-using OpenCvSharp;
+﻿using OpenCvSharp;
 using DlibDotNet;
 
 namespace Neochi
@@ -17,26 +15,30 @@ namespace Neochi
 
         public AnalysisResult.FaceAnalysisResult ProcessFace(Mat frame, OpenCvSharp.Rect faceRect)
         {
-            using var img = new Array2D<RgbPixel>(frame.Height, frame.Width);
-
-            var indexer = frame.GetGenericIndexer<Vec3b>();
-            {
-                for (int r = 0; r < frame.Height; r++)
-                {
-                    for (int c = 0; c < frame.Width; c++)
-                    {
-                        Vec3b color = indexer[r, c];
-                        // BGR -> RGB
-                        img[r][c] = new RgbPixel { Red = color.Item2, Green = color.Item1, Blue = color.Item0 };
-                    }
-                }
-            }
-            // convert OpenCvSharp.Rect to DlibDotNet.Rectangle
-            var dlibRect = new DlibDotNet.Rectangle(
-                faceRect.Left, faceRect.Top, faceRect.Right, faceRect.Bottom
+            var boundedRect = new OpenCvSharp.Rect(
+                Math.Clamp(faceRect.Left, 0, frame.Width - 1),
+                Math.Clamp(faceRect.Top, 0, frame.Height - 1),
+                Math.Clamp(faceRect.Width, 1, frame.Width - Math.Clamp(faceRect.Left, 0, frame.Width - 1)),
+                Math.Clamp(faceRect.Height, 1, frame.Height - Math.Clamp(faceRect.Top, 0, frame.Height - 1))
             );
 
-            // predict 68 landmarks
+            // convert the face region to a Dlib image format
+            using var faceMat = new Mat(frame, boundedRect);
+            using var img = new Array2D<RgbPixel>(faceMat.Height, faceMat.Width);
+
+            var indexer = faceMat.GetGenericIndexer<Vec3b>();
+            for (int r = 0; r < faceMat.Height; r++)
+            {
+                for (int c = 0; c < faceMat.Width; c++)
+                {
+                    Vec3b color = indexer[r, c];
+                    img[r][c] = new RgbPixel { Red = color.Item2, Green = color.Item1, Blue = color.Item0 };
+                }
+            }
+
+            var dlibRect = new DlibDotNet.Rectangle(0, 0, faceMat.Width - 1, faceMat.Height - 1);
+
+            // detect facial landmarks
             using var shape = _predictor.Detect(img, dlibRect);
 
             // capture all 68 points
@@ -44,14 +46,11 @@ namespace Neochi
             for (uint i = 0; i < 68; i++)
             {
                 var p = shape.GetPart(i);
-                allPoints[i] = new OpenCvSharp.Point((int)p.X, (int)p.Y);
+                allPoints[i] = new OpenCvSharp.Point((int)p.X + boundedRect.Left, (int)p.Y + boundedRect.Top);
             }
 
-            var leftEye = allPoints.Skip(36).Take(6).ToArray();
-            var rightEye = allPoints.Skip(42).Take(6).ToArray();
-
-            double lEar = CalcEyeAspectRatio(leftEye);
-            double rEar = CalcEyeAspectRatio(rightEye);
+            double lEar = CalcEyeAspectRatio(allPoints, 36);
+            double rEar = CalcEyeAspectRatio(allPoints, 42);
             double avg = (lEar + rEar) / 2.0;
 
             return new AnalysisResult.FaceAnalysisResult
@@ -64,19 +63,18 @@ namespace Neochi
             };
         }
 
-        private double GetDistance(OpenCvSharp.Point p1, OpenCvSharp.Point p2)
+        private static double GetDistance(OpenCvSharp.Point p1, OpenCvSharp.Point p2)
         {
-            return Math.Sqrt(Math.Pow(p1.X - p2.X, 2) + Math.Pow(p1.Y - p2.Y, 2));
+            var dx = p1.X - p2.X;
+            var dy = p1.Y - p2.Y;
+            return Math.Sqrt((dx * dx) + (dy * dy));
         }
 
-        private double CalcEyeAspectRatio(OpenCvSharp.Point[] eyePoints)
+        private static double CalcEyeAspectRatio(OpenCvSharp.Point[] allPoints, int startIndex)
         {
-            // 2 pairs of vertical eye landmarks (x, y) coordinates
-            double v1 = GetDistance(eyePoints[1], eyePoints[5]);
-            double v2 = GetDistance(eyePoints[2], eyePoints[4]);
-            // horizontal eye landmark (x, y) coordinate
-            double h = GetDistance(eyePoints[0], eyePoints[3]);
-            // eye aspect ratio = (vertical1 + vertical2) / (2.0 * horizontal)
+            double v1 = GetDistance(allPoints[startIndex + 1], allPoints[startIndex + 5]);
+            double v2 = GetDistance(allPoints[startIndex + 2], allPoints[startIndex + 4]);
+            double h = GetDistance(allPoints[startIndex], allPoints[startIndex + 3]);
             if (h == 0) return 0;
             return (v1 + v2) / (2.0 * h);
         }
