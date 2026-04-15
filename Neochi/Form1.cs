@@ -8,8 +8,8 @@ namespace Neochi
 {
     public partial class Form1 : Form
     {
-        private readonly ICameraProvider camera;
-        private readonly PictureBox pictureBox;
+        private readonly ICameraProvider _camera;
+        private readonly PictureBox _pictureBox;
         private readonly IFacePipeline _pipeline;
         private readonly IAlertService _alert;// EDIT: by猫月 -- アラートをフィールドに追加
         private readonly System.Windows.Forms.Timer _timer;// EDIT: byあき -- タイマーをフィールドに追加
@@ -17,7 +17,7 @@ namespace Neochi
         public Form1(ICameraProvider camera, IFacePipeline pipeline, IAlertService alert)
         {
             InitializeComponent();
-            this.camera = camera;
+            this._camera = camera;
             this._pipeline = pipeline;
             this._alert = alert;
 
@@ -50,13 +50,13 @@ namespace Neochi
             flowLayoutPanel.Controls.Add(sample2Button);
 
             // 画像を表示するためのコンポーネント
-            this.pictureBox = new PictureBox();
-            this.pictureBox.Dock = DockStyle.Fill;
-            this.pictureBox.SizeMode = PictureBoxSizeMode.Zoom; // EDIT: byあき -- 画像の表示方法をZoomに変更
+            this._pictureBox = new PictureBox();
+            this._pictureBox.Dock = DockStyle.Fill;
+            this._pictureBox.SizeMode = PictureBoxSizeMode.Zoom; // EDIT: byあき -- 画像の表示方法をZoomに変更
 
             // display the components: flowLayoutPanel & pictureBox
             tableLayoutPanel.Controls.Add(flowLayoutPanel, 0, 0);
-            tableLayoutPanel.Controls.Add(this.pictureBox, 0, 1);
+            tableLayoutPanel.Controls.Add(this._pictureBox, 0, 1);
             this.Controls.Add(tableLayoutPanel);
 
             // テスト用にフォームのウィンドウサイズを変更
@@ -77,7 +77,7 @@ namespace Neochi
         {
             // ストップウォッチ開始
             var sw = Stopwatch.StartNew();
-            using (var image = camera.ProvideCurrentFrame())
+            using (var image = _camera.ProvideCurrentFrame())
             {
                 if (image == null || image.Empty()) return;
 
@@ -85,8 +85,8 @@ namespace Neochi
 
                 // 画像を表示
                 Bitmap bitmap = BitmapConverter.ToBitmap(image);
-                var oldImage = this.pictureBox.Image;
-                this.pictureBox.Image = bitmap;
+                var oldImage = this._pictureBox.Image;
+                this._pictureBox.Image = bitmap;
                 oldImage?.Dispose();
             }
 
