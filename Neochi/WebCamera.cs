@@ -19,10 +19,10 @@ namespace Neochi
 
         public Mat ProvideCurrentFrame()
         {
-            // フレームを格納するMat
             if (!capture.IsOpened()) return null;
-            // カメラから1フレーム読み込み、Matに格納
+            // フレームを格納するMat
             Mat image = new Mat();
+            // カメラから1フレーム読み込み、Matに格納
             capture.Read(image);
 
             if (image.Empty()) return null; // 読み込み失敗
