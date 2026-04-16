@@ -10,20 +10,26 @@ namespace Neochi
     internal class SoundManager : IAlertService
     {
         SoundPlayer player;
+        bool onPlay;
         public SoundManager(string fileName)
         {
             player = new SoundPlayer(fileName);
+            onPlay = false;
         }
 
         public void AlertStart()
         {
-            try
+            if (!onPlay)
             {
-                player.PlayLooping();
-            }
-            catch (Exception ex)
-            {
-                MessageBox.Show("サウンドファイルが見つかりません", "エラー", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                try
+                {
+                    onPlay = true;
+                    player.PlayLooping();
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show("サウンドファイルが見つかりません", "エラー", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                }
             }
         }
 
@@ -32,6 +38,7 @@ namespace Neochi
             try
             {
                 player.Stop();
+                onPlay = false;
             }
             catch (Exception ex)
             {
