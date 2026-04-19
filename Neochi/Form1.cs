@@ -116,7 +116,10 @@ namespace Neochi
         private void StartCamera(object sender, EventArgs e)
         {
             this._camera.Start();
-            this._timer.Start();
+            if (!this._timer.Enabled)
+            {
+                this._timer.Start();
+            }
         }
 
         private void StopCamera(object sender, EventArgs e)

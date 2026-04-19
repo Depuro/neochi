@@ -8,21 +8,34 @@ namespace Neochi
         private VideoCapture capture;
         public void Start()
         {
-            // カメラを開く
-            this.capture = new VideoCapture(0);
+            if (capture == null)
+            {
+                // カメラを開く
+                capture = new VideoCapture(0);
+                return;
+            }
+
+            if (!capture.IsOpened())
+            {
+                // カメラを開く
+                capture = new VideoCapture(0);
+                return;
+            }
         }
 
         public void Stop()
         {
-            if (this.capture != null)
-            {
-                capture.Dispose();
-            }
+            if (capture == null) return;
+            capture.Dispose();
+            // Disposeをすると、再度Startできないため、一度nullにする
+            capture = null;
         }
 
         public Mat ProvideCurrentFrame()
         {
+            if (capture == null) return null;
             if (!capture.IsOpened()) return null;
+
             // フレームを格納するMat
             Mat image = new Mat();
             // カメラから1フレーム読み込み、Matに格納
