@@ -14,7 +14,10 @@ namespace Neochi
 
         public void Stop()
         {
-            capture.Dispose();
+            if (this.capture != null)
+            {
+                capture.Dispose();
+            }
         }
 
         public Mat ProvideCurrentFrame()
