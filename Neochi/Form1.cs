@@ -28,21 +28,27 @@ namespace Neochi
             flowLayoutPanel.Dock = DockStyle.Fill;
             flowLayoutPanel.BackColor = Color.LightGray;
 
-            // NOTE: サンプルとして2つのボタンを追加しています。実際に使うボタンで置換してください。
-            var sample1Button = new Button();
-            sample1Button.Text = "sample1";
-            sample1Button.Size = new Size(120, 60);
-            sample1Button.Click += AlertStartClick;
-            sample1Button.Anchor = AnchorStyles.None;
+            // カメラを有効化するボタン
+            var startCameraButton = new Button();
+            startCameraButton.Text = "Start Camera";
+            startCameraButton.Size = new Size(120, 60);
+            startCameraButton.Click += StartCamera;
 
-            var sample2Button = new Button();
-            sample2Button.Text = "sample2";
-            sample2Button.Size = new Size(120, 60);
-            sample2Button.Click += AlertStopClick;
-            sample2Button.Anchor = AnchorStyles.None;
+            // カメラを無効化するボタン
+            var stopCameraButton = new Button();
+            stopCameraButton.Text = "Stop Camera";
+            stopCameraButton.Size = new Size(120, 60);
+            stopCameraButton.Click += StopCamera;
 
-            flowLayoutPanel.Controls.Add(sample1Button);
-            flowLayoutPanel.Controls.Add(sample2Button);
+            // アラートを止めるボタン
+            var stopAlertButton = new Button();
+            stopAlertButton.Text = "Stop Alert";
+            stopAlertButton.Size = new Size(120, 60);
+            stopAlertButton.Click += AlertStopClick;
+
+            flowLayoutPanel.Controls.Add(startCameraButton);
+            flowLayoutPanel.Controls.Add(stopCameraButton);
+            flowLayoutPanel.Controls.Add(stopAlertButton);
 
             if (_showImage)
             {
@@ -66,7 +72,7 @@ namespace Neochi
                 this.Controls.Add(tableLayoutPanel);
             } else
             {
-                this.ClientSize = new Size(300, 70);
+                this.ClientSize = new Size(400, 70);
                 this.Controls.Add(flowLayoutPanel);
             }
             // テスト用にフォームのウィンドウサイズを変更
@@ -80,7 +86,6 @@ namespace Neochi
             {
                 ShowProcessedFaceImage();
             };
-            this._timer.Start();
         }
 
         private void ShowProcessedFaceImage()
@@ -107,6 +112,19 @@ namespace Neochi
             sw.Stop();
             Debug.WriteLine($"image processing: {sw.ElapsedMilliseconds}ms");
         }
+
+        private void StartCamera(object sender, EventArgs e)
+        {
+            this._camera.Start();
+            this._timer.Start();
+        }
+
+        private void StopCamera(object sender, EventArgs e)
+        {
+            this._camera.Stop();
+            this._timer.Stop();
+        }
+
         private void AlertStartClick(object sender, EventArgs e)
         {
             _alert.AlertStart();

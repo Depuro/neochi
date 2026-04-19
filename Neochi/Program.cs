@@ -11,7 +11,6 @@ namespace Neochi
         static void Main()
         {
             WebCamera camera = new WebCamera();
-            camera.Start();
             var processor = new FaceAnalyzeLandmarks("shape_predictor_68_face_landmarks.dat");
             // var renderer = new FaceDrawLandmarks();
             var renderer = new MockRenderer();
