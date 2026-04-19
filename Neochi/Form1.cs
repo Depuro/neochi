@@ -70,6 +70,8 @@ namespace Neochi
                 tableLayoutPanel.Controls.Add(flowLayoutPanel, 0, 0);
                 tableLayoutPanel.Controls.Add(this._pictureBox, 0, 1);
                 this.Controls.Add(tableLayoutPanel);
+
+                this.ClientSize = new Size(1280, 720);
             } else
             {
                 this.ClientSize = new Size(400, 70);
